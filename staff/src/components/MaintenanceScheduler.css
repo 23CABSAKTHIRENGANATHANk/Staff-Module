@@ -1,0 +1,262 @@
+.maintenance-scheduler {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+.maintenance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.maintenance-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat {
+  text-align: center;
+  padding: 12px 24px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  color: #111827;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.stat span {
+  font-size: 0.9rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.maintenance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.aircraft-maintenance,
+.maintenance-schedule {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  color: #111827;
+}
+
+.aircraft-maintenance h3,
+.maintenance-schedule h3 {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.maintenance-card {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  color: #111827;
+}
+
+.maintenance-card h3 {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.maintenance-card p {
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.maintenance-scheduler label {
+  color: #111827;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.maintenance-scheduler input,
+.maintenance-scheduler select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #111827;
+  background: white;
+  font-size: 0.95rem;
+}
+
+.maintenance-scheduler button {
+  background: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.maintenance-scheduler button:hover {
+  background: #1d4ed8;
+}
+
+.maintenance-info {
+  margin: 12px 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.schedule-btn,
+.complete-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.schedule-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.complete-btn {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.schedule-btn:hover {
+  background-color: #2980b9;
+}
+
+.complete-btn:hover {
+  background-color: #27ae60;
+}
+
+.task-card {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.task-header h4 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.date {
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.aircraft-id {
+  font-weight: 500;
+  color: #2c3e50;
+  margin: 8px 0;
+}
+
+.description {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.maintenance-history {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.history-table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+th {
+  background-color: #f1f3f5;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.completed {
+  background-color: #a8e6cf;
+  color: #2c3e50;
+}
+
+@media (max-width: 1024px) {
+  .maintenance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.add-maintenance-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.add-maintenance-form select,
+.add-maintenance-form input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #e6eef6;
+  font-size: 14px;
+}
+
+.add-maintenance-form input[type="date"] {
+  padding: 6px 10px;
+}
+
+@media (max-width: 768px) {
+  .add-maintenance-form { flex-direction: column; align-items: stretch; }
+  .add-maintenance-form select, .add-maintenance-form input, .add-maintenance-form button { width: 100%; }
+}

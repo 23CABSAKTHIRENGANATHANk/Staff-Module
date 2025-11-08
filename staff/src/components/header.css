@@ -1,0 +1,8 @@
+.headerbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid rgba(20,30,60,0.04); background:linear-gradient(90deg,#fff,#f8fbff); }
+.page-title{ margin:0; font-size:1.05rem; color:#0b2b4a }
+.header-right{ display:flex; align-items:center; gap:12px }
+.welcome{ color:#6b7b8f }
+.profile-btn{ display:flex; align-items:center; gap:8px; background:transparent; border:0; cursor:pointer }
+.avatar{ display:inline-block; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center }
+.profile-menu{ position:absolute; right:20px; top:60px; background:#fff; box-shadow:0 8px 24px rgba(20,30,60,0.08); border-radius:8px; overflow:hidden }
+.pm-item{ padding:10px 12px; border-bottom:1px solid rgba(10,20,40,0.04) }

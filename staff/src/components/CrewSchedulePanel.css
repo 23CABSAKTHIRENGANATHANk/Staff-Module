@@ -1,0 +1,113 @@
+.crew-schedule-panel {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e6eef6;
+  box-shadow: 0 2px 6px rgba(10,20,40,0.04);
+}
+
+.crew-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.crew-grid {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.crew-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 50%;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.assignments {
+  width: 50%;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.crew-card {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #eef2f7;
+}
+
+.crew-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.crew-meta {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.crew-controls .small-btn {
+  padding: 6px 10px;
+  background: #eef2ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.crew-stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.assign-btn {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+}
+
+.assignment-card {
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eef2f7;
+  margin-bottom: 8px;
+}
+
+.assignment-card.done {
+  opacity: 0.7;
+}
+
+.assignment-mini {
+  background: #fff;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #f1f5f9;
+  margin-top: 8px;
+}
+
+.crew-assignments .title {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .crew-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .crew-list, .assignments {
+    width: 100%;
+    max-height: 320px;
+  }
+}

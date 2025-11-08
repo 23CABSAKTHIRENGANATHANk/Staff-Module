@@ -1,0 +1,2442 @@
+.staff-dashboard {
+  padding: 20px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 16px 20px;
+  background: white !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(16,24,40,0.06);
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  color: #0f172a;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand .subtitle {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info .role {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.export-btn,
+.logout-btn {
+  padding: 8px 16px;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.export-btn {
+  background-color: #10b981;
+}
+
+.export-btn:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+}
+
+.logout-btn {
+  background-color: #ef4444;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 600;
+  color: #1a202c;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bookings-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 24px;
+  overflow: hidden;
+}
+
+.bookings-header {
+  padding: 0 0 20px 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bookings-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.bookings-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.add-booking-btn {
+  background-color: #4f46e5;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-booking-btn:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bookings-table th {
+  background: #f8fafc;
+  padding: 12px 24px;
+  text-align: left;
+  font-weight: 500;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.bookings-table td {
+  padding: 16px 24px;
+  color: #334155;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  font-size: 14px;
+}
+
+.bookings-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.in-transit {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.completed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.pending {
+  background-color: #fff7ed;
+  color: #9a3412;
+}
+
+.status-badge.review {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+
+.priority-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.priority-indicator.high {
+  background-color: #ef4444;
+}
+
+.priority-indicator.medium {
+  background-color: #f59e0b;
+}
+
+.priority-indicator.low {
+  background-color: #10b981;
+}
+
+.action-btn {
+  padding: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+@media (max-width: 1024px) {
+  .staff-dashboard {
+    padding: 16px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .bookings-table th,
+  .bookings-table td {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .user-info {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .export-btn,
+  .logout-btn {
+    margin: 0;
+    justify-content: center;
+  }
+
+  .bookings-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bookings-controls {
+    width: 100%;
+  }
+
+  .add-booking-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bookings-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.tab-content {
+  margin-top: 24px;
+}
+
+.analytics-section,
+.maintenance-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.analytics-section h2,
+.maintenance-section h2 {
+  color: #1a202c;
+  font-size: 20px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* Ensure Flight Hours appears under Recent Bookings in the left/main column */
+.flight-hours-section {
+  grid-column: 1 / 2; /* force into left column under the bookings section */
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+/* Fleet Status: position under FlightHours and display aircraft in a horizontal row */
+.fleet-status {
+  grid-column: 1 / 2;
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e6eef6;
+  box-shadow: 0 2px 6px rgba(10, 20, 40, 0.04);
+}
+
+.fleet-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.aircraft-item {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  min-width: 220px;
+  flex: 0 0 220px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* ------- Visual overhaul and layout overrides (uniform modules, 3D hover, animated entrance) ------- */
+.staff-dashboard {
+  /* cool gradient background */
+  background: linear-gradient(180deg, #0f172a 0%, #071128 45%, #081226 100%);
+  color: #e6eef6;
+}
+
+.dashboard-header {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+}
+
+.staff-dashboard {
+  padding: 20px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.modules-container {
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.module-section {
+  margin-bottom: 32px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.module-section > h2 {
+  padding: 20px 24px;
+  margin: 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.module-section > div {
+  /* remove extra top padding so header and content sit closer */
+  padding: 0 24px 24px 24px;
+}
+
+.module-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Ensure specific module sections maintain their styles */
+.module-section.recent-bookings { order: 1; }
+.module-section.fleet-status { order: 2; }
+.module-section.flight-hours { order: 3; }
+.module-section.analytics { order: 4; }
+.module-section.maintenance { order: 5; }
+
+.module-card,
+.bookings-section,
+.analytics-section,
+.maintenance-section,
+.fleet-status,
+.flight-hours-section,
+.recent-bookings {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+
+/* Ensure Recent Bookings spans full container width */
+.recent-bookings { grid-column: 1 / -1; }
+
+/* Keep Flight Hours and Fleet as narrower rows but centered */
+.fleet-status, .flight-hours-section { width: 100%; }
+
+.module-card:hover,
+.bookings-section:hover,
+.analytics-section:hover {
+  transform: translateY(-8px) rotateX(2deg) translateZ(6px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+}
+
+.module-card h2,
+.bookings-section h2,
+.analytics-section h2 {
+  color: #111827;
+  margin: 0 0 16px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+}
+
+/* Uniform inner content spacing */
+.module-card > * {
+  margin-bottom: 12px;
+}
+.module-card > *:last-child { margin-bottom: 0; }
+
+/* animated entrance for cards */
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.module-card { animation: cardEntrance 420ms ease both; }
+
+/* Make booking list items subtly elevated */
+.booking-item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.patient-avatar {
+  background: linear-gradient(135deg,#06b6d4,#7c3aed);
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* responsive tweak: force single column on small screens for perfect fit */
+@media (max-width: 720px) {
+  .modules-grid { grid-template-columns: 1fr; }
+  .module-card { min-height: 0; }
+}
+
+/* small helpers to keep contrast readable */
+.bookings-header h2, .brand h1 { color: #0f172a; }
+.brand .subtitle, .user-info .role { color: #475569; }
+
+/* ensure controls keep visible contrast */
+.add-booking-btn, .export-btn { box-shadow: 0 6px 14px rgba(4,8,23,0.4); }
+
+/* subtle glass overlay for header */
+.dashboard-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  pointer-events: none;
+}
+
+/* end overrides */
+
+/* Enhanced text visibility for all content */
+.patient-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.booking-type {
+  font-size: 0.9rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.transfer-info {
+  font-size: 1rem;
+  color: #1f2937;
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+.condition-info {
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.booking-price {
+  font-size: 1.1rem;
+  color: #047857;
+  font-weight: 600;
+}
+
+/* Enhanced Fleet Status text */
+.fleet-status .aircraft-item h3 {
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.fleet-status .aircraft-item p {
+  color: #334155;
+  font-size: 0.95rem;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Analytics text improvements */
+.analytics-section .chart-container h3 {
+  font-size: 1.1rem;
+  color: #0f172a;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.simple-chart .bar-label {
+  font-size: 0.9rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.simple-chart .bar-value {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Enhanced status badges */
+.status-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.status-badge.available {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.maintenance {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.in-flight {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* Metric value emphasis */
+.analytics-section .metric p {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 8px 0;
+}
+
+.analytics-section .metric h3 {
+  font-size: 0.9rem;
+  color: #4b5563;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Flight Hours improvements */
+.flight-hours-section .flight-hours {
+  font-size: 1.1rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.flight-hours-section input {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0f172a;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* --- Analytics & Fleet specific layout fixes --- */
+.analytics-section {
+  grid-column: 1 / -1; /* full width */
+  padding: 24px;
+  background: transparent; /* let module-card background show */
+}
+
+.analytics-section .data-visualization {
+  width: 100%;
+  margin-top: 0;
+  padding-top: 0;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.analytics-section .data-visualization > .analytics {
+  flex: 0 0 320px; /* metrics column width */
+}
+
+.analytics-section .data-visualization > .chart-grid {
+  flex: 1 1 auto;
+}
+
+/* center the analytics block to avoid empty left column */
+.analytics-section .data-visualization {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.analytics-section .chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.analytics-section .chart-container {
+  background: white;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+.analytics-section .chart-container h3 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+/* Fleet section full width and aircraft cards as white elevated panels */
+.fleet-status {
+  grid-column: 1 / -1;
+  background: transparent;
+  padding: 22px 18px;
+}
+
+.fleet-status .fleet-list { gap: 20px; }
+
+.fleet-status .aircraft-item {
+  background: white;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(15,23,42,0.06);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+  min-width: 260px;
+  flex: 0 0 260px;
+}
+
+.fleet-status .aircraft-item .status-badge { color: #0f172a; }
+
+@media (max-width: 980px) {
+  .analytics-section .chart-grid { grid-template-columns: 1fr; }
+}
+
+
+.aircraft-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+.fleet-actions {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .fleet-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    overflow: visible;
+  }
+  .aircraft-item {
+    min-width: auto;
+    flex: 1 1 auto;
+  }
+}
+
+.side-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* unify panel sizing in the sidebar so modules align neatly */
+.panel-section,
+.fleet-status,
+.quick-stats,
+.flight-hours-section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Make Flight Hours visually match other sidebar cards */
+.flight-hours-section {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e6eef6;
+  box-shadow: 0 2px 6px rgba(10, 20, 40, 0.04);
+}
+
+.flight-hours-section h2 {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+/* ensure inner content stretches and aligns */
+.flight-hours-grid {
+  width: 100%;
+}
+
+/* small responsive tweak: keep sidebar tidy on small screens */
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  .side-content {
+    gap: 14px;
+  }
+}
+
+/* Landscape row: place FlightHours and CrewSchedule side-by-side to reduce vertical space */
+.landscape-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch; /* stretch children to same height */
+}
+
+/* Force both panels to take equal width and stretch to same height */
+.landscape-row > * {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* allow children to shrink properly */
+}
+
+/* Make cards more compact in landscape mode */
+.landscape-row .flight-hours-section {
+  padding: 12px;
+  margin: 0; /* remove leftover margins */
+}
+
+@media (max-width: 900px) {
+  .landscape-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 0 24px;
+}
+
+.tab-button {
+  padding: 12px 24px;
+  background: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #7f8c8d;
+  transition: all 0.2s;
+}
+
+.tab-button:hover {
+  background: #f8f9fa;
+  color: #2c3e50;
+}
+
+.tab-button.active {
+  background: #3498db;
+  color: white;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  padding: 8px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+  background-color: #2980b9;
+}
+
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.booking-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.patient-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.booking-type {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.booking-type.emergency {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.booking-type.urgent {
+  background-color: #ffd93d;
+  color: #2c3e50;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cost {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.edit-btn {
+  padding: 6px 12px;
+  background-color: #e9ecef;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #dee2e6;
+}
+
+.transfer-details {
+  margin-bottom: 12px;
+}
+
+.route {
+  color: #2c3e50;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.condition {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.flight-hours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #2c3e50;
+  padding: 4px 0;
+}
+
+.flight-hours input {
+  width: 70px;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.flight-hours input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.15);
+}
+
+.flight-hours input::-webkit-inner-spin-button,
+.flight-hours input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-badge[data-status="In Transit"] {
+  background-color: #4834d4;
+  color: white;
+}
+
+.status-badge[data-status="Airline Confirmed"] {
+  background-color: #6c5ce7;
+  color: white;
+}
+
+.status-badge[data-status="Clinical Review"] {
+  background-color: #a8e6cf;
+  color: #2c3e50;
+}
+
+.fleet-status {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.fleet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aircraft-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.aircraft-item:hover {
+  background-color: #e9ecef;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.aircraft-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #2c3e50;
+  width: 100%;
+}
+
+.edit-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.edit-time-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #4a5568;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-time-btn:hover {
+  background-color: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 32px;
+}
+
+.detail-row label {
+  min-width: 120px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.static-value {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+}
+
+.save-btn:hover {
+  background-color: #2980b9;
+}
+
+.cancel-btn {
+  background-color: #f8fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.cancel-btn:hover {
+  background-color: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.time-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.time-distribution {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background-color: #f8fafc;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.time-distribution label {
+  min-width: auto;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.time-distribution input[type="number"] {
+  width: 70px;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #2c3e50;
+}
+
+.detail-row input[type="number"] {
+  width: 100px;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2c3e50;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.detail-row input[type="date"] {
+  width: 130px;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2c3e50;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: white;
+}
+
+@media (max-width: 768px) {
+  .detail-row input[type="number"],
+  .detail-row input[type="date"] {
+    width: 100%;
+    height: 42px;
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+}
+
+.detail-row input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.15);
+}
+
+.time-tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.time-tracking-header h4 {
+  margin: 0;
+  color: #2d3748;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.time-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-add-btn {
+  padding: 6px 12px;
+  background-color: #4ade80;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-add-btn:hover {
+  background-color: #22c55e;
+}
+
+.aircraft-info {
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.aircraft-info h4 {
+  margin: 0;
+  color: #2d3748;
+  font-size: 18px;
+}
+
+.model {
+  color: #718096;
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+}
+
+.status-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-available {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-in-flight {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-maintenance {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.flight-hours {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-hours-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.edit-hours-btn:hover {
+  opacity: 1;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.15);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.edit-btn {
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #edf2f7;
+  color: #2d3748;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 12px;
+}
+
+.edit-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.save-btn {
+  background-color: #4299e1;
+  color: white;
+  border: none;
+}
+
+.save-btn:hover {
+  background-color: #3182ce;
+}
+
+.cancel-btn {
+  background-color: #edf2f7;
+  color: #2d3748;
+  border: 1px solid #e2e8f0;
+}
+
+.cancel-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.time-history {
+  margin-top: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.time-history h4 {
+  margin: 0 0 16px 0;
+  color: #2d3748;
+  font-size: 15px;
+}
+
+.history-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.history-entry {
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border-left: 4px solid #3498db;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.entry-date {
+  color: #718096;
+  font-size: 12px;
+}
+
+.entry-hours {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.entry-description {
+  color: #4a5568;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.entry-type {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.maintenance-timeline {
+  margin-top: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.maintenance-timeline h4 {
+  margin: 0 0 16px 0;
+  color: #2d3748;
+  font-size: 15px;
+}
+
+.timeline-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.timeline-entries::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #3498db;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.entry-details {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.timeline-entry .entry-type {
+  color: #2d3748;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.summary-row span:last-child {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.maintenance-warning {
+  margin-top: 4px;
+}
+
+.maintenance-warning .warning {
+  color: #e74c3c;
+  font-weight: 500;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #fef2f2;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+.fleet-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fleet-action-btn {
+  padding: 8px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.fleet-action-btn:hover {
+  background-color: #2980b9;
+}
+
+.aircraft-info h4 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.model {
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.status-badge.available {
+  background-color: #a8e6cf;
+  color: #2c3e50;
+}
+
+.status-badge.in-flight {
+  background-color: #4834d4;
+  color: white;
+}
+
+.status-badge.maintenance {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.quick-stats {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Make Quick Stats sit in the left column and display as a horizontal (landscape) row */
+.quick-stats {
+  grid-column: 1 / 2;
+}
+
+.stats-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.stat-item {
+  min-width: 160px;
+  flex: 0 0 160px;
+  text-align: center;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item label {
+  display: block;
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.stat-item .value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .side-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .staff-dashboard {
+    padding: 12px;
+  }
+
+  .side-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    padding: 16px;
+  }
+  
+  .user-info {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .user-info button {
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .bookings-section {
+    padding: 16px;
+  }
+
+  .bookings-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .add-booking-btn {
+    width: 100%;
+  }
+
+  .booking-card {
+    padding: 16px;
+  }
+
+  .booking-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .booking-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .flight-hours {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flight-hours input {
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .aircraft-item {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .aircraft-info {
+    width: 100%;
+  }
+
+  .aircraft-details {
+    width: 100%;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .detail-row label {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .detail-row input[type="number"],
+  .detail-row input[type="date"] {
+    width: 100%;
+  }
+
+  .status-badge {
+    align-self: flex-start;
+  }
+
+  .dashboard-tabs {
+    flex-direction: column;
+    padding: 0 12px;
+  }
+
+  .tab-button {
+    width: 100%;
+  }
+
+  .main-content {
+    gap: 16px;
+  }
+
+  .fleet-status,
+  .quick-stats {
+    padding: 16px;
+  }
+
+  .fleet-action-btn {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* --- Overrides for a cleaner, professional modules layout --- */
+.module-controls {
+  margin: 24px 0;
+  padding: 16px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(226,232,240,0.9);
+}
+
+.module-checkboxes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.module-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1a202c;
+  font-weight: 500;
+}
+
+.module-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 24px 0;
+}
+
+/* Define the order of modules */
+.fleet-status {
+  grid-column: span 2;
+  order: 1;
+}
+
+.maintenance-section {
+  order: 2;
+}
+
+.bookings-section {
+  order: 3;
+}
+
+.flight-hours {
+  order: 4;
+}
+
+.data-visualization {
+  order: 5;
+}
+
+.module-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(226,232,240,0.9);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Make certain modules take full width */
+.fleet-status.module-card,
+.analytics-section.module-card {
+  grid-column: span 2;
+}
+
+.module-card h2 {
+  color: #1a202c;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.module-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(8, 24, 40, 0.06);
+  width: 100%;
+  border: 1px solid rgba(226,232,240,0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px; /* ensures modules have similar height */
+}
+
+
+.analytics-section h2,
+.maintenance-section h2,
+.recent-bookings h2,
+.bookings-section h2,
+.flight-hours-section h2,
+.fleet-status h2 {
+  color: #1a202c;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Make fleet list responsive grid of cards */
+.fleet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.aircraft-item {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(226,232,240,0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.aircraft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.aircraft-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.delete-btn {
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+.aircraft-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(8, 24, 40, 0.06);
+}
+
+.aircraft-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #2c3e50;
+  width: 100%;
+}
+
+/* Buttons and action controls */
+.save-btn,
+.cancel-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.save-btn {
+  background-color: #0ea5a4; /* teal-ish */
+  color: white;
+  border: none;
+}
+
+.save-btn:hover {
+  background-color: #089e9c;
+}
+
+.cancel-btn {
+  background-color: #f1f5f9;
+  border: 1px solid rgba(226,232,240,0.9);
+  color: #334155;
+}
+
+/* Show/Hide all buttons styling */
+.show-all-btn,
+.hide-all-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(226,232,240,0.9);
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.show-all-btn:hover {
+  background: #f8fafc;
+}
+
+.hide-all-btn {
+  background: #f8fafc;
+}
+
+.hide-all-btn:hover {
+  background: #f1f5f9;
+}
+
+/* Small visual polish for headers and consistency */
+.section-header h2,
+.bookings-header h2 {
+  font-size: 18px;
+  margin: 0;
+  color: #111827;
+}
+
+/* ensure consistent spacing inside booking cards */
+.booking-card,
+.aircraft-info,
+.entry-details {
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(226,232,240,0.9);
+}
+
+/* Recent Bookings — refined styles, avatars, badges, and animations */
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.booking-item {
+  background: var(--card-bg, #fff);
+  border: 1px solid rgba(226,232,240,0.9);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.booking-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#eef2ff,#e6fffa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.06);
+}
+
+.patient-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.booking-type {
+  color: var(--muted, #64748b);
+  font-size: 13px;
+}
+
+.booking-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.transfer-info {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.condition-info {
+  color: #64748b;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.booking-price {
+  color: var(--accent, #10b981);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  background: #f8fafc;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-btn:hover { transform: translateY(-2px); background:#eef2ff }
+
+.delete-booking-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: #fff5f5;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.delete-booking-btn:hover { transform: translateY(-2px); background:#fee2e2 }
+
+.booking-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.booking-status.in-transit { background: #111827; }
+.booking-status.airline-confirmed { background: #065f46; }
+.booking-status.clinical-review { background: #1e40af; }
+.booking-status.pending { background: #6b7280; }
+
+@keyframes badgePulseSmall {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.booking-status.in-transit {
+  box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+  animation: badgePulseSmall 1600ms ease-in-out infinite;
+}
+
+/* style select to look like badges */
+.status-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  background: transparent;
+  cursor: pointer;
+}
+
+.status-select.booking-status.in-transit { background: #111827; }
+.status-select.booking-status.airline-confirmed { background: #065f46; }
+.status-select.booking-status.clinical-review { background: #1e40af; }
+.status-select.booking-status.pending { background: #6b7280; }
+.status-select.booking-status.completed { background: #059669; }
+
+.status-select:focus { outline: 2px solid rgba(255,255,255,0.12); }
+
+/* Ensure responsive stacking remains */
+@media (max-width: 640px) {
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Inline drawer (right side) --- */
+.inline-drawer {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: 400px;
+  height: 100vh;
+  background: white;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+  transition: right 0.3s ease;
+  padding: 20px;
+}
+
+.inline-drawer.open {
+  right: 0;
+}
+
+.drawer-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.drawer-header h3 { margin:0; font-size:18px; }
+.close-drawer { background:none; border:none; font-size:16px; cursor:pointer }
+.drawer-form { display:flex; flex-direction:column; gap:15px; padding:20px 0; }
+.drawer-form label { display:flex; flex-direction:column; gap:5px; }
+.drawer-form input { padding:8px; border:1px solid #ddd; border-radius:4px; }
+.drawer-actions { display:flex; gap:10px; margin-top:20px; }
+
+.save-btn {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.status-select {
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.booking-status.in-transit { background: #e3f2fd; }
+.booking-status.airline-confirmed { background: #e8f5e9; }
+.booking-status.clinical-review { background: #fff3e0; }
+.booking-status.pending { background: #f5f5f5; }
+.booking-status.completed { background: #e0f2f1; }
+
+/* Make all visible text inside the dashboard black for maximum contrast.
+   Exclude interactive controls (buttons, inputs, selects, textareas) so
+   their intended colors (e.g., white button text) are preserved. */
+.staff-dashboard *:not(button):not(input):not(select):not(textarea):not(.export-btn):not(.logout-btn) {
+  color: #000000 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Overrides: Header visibility + mobile responsiveness
+   - Force dashboard header to a clean white surface with strong text contrast
+   - Remove decorative overlay that reduces readability
+   - Provide tighter mobile rules for phones (<= 480px)
+   These rules are deliberately placed at the end so they override older
+   conflicting rules above.
+   -------------------------------------------------------------------------- */
+
+.dashboard-header {
+  background: #ffffff !important; /* ensure header is bright */
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.08) !important;
+  border-radius: 10px !important;
+  position: relative;
+  z-index: 5;
+}
+
+.dashboard-header::after {
+  /* remove heavy glass overlay that lowers contrast */
+  display: none !important;
+}
+
+.brand h1 {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+}
+
+.brand .subtitle,
+.user-info .role {
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+.export-btn, .logout-btn {
+  color: #ffffff !important; /* preserve white button text */
+}
+
+/* Mobile-first tweaks for phone screens */
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 12px !important;
+    text-align: center !important;
+  }
+
+  .brand h1 {
+    font-size: 18px !important;
+    line-height: 1.05 !important;
+  }
+
+  .brand .subtitle {
+    display: block !important;
+    font-size: 12px !important;
+    margin-top: 4px !important;
+  }
+
+  .user-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  /* Make primary action buttons full width and easy to tap */
+  .export-btn, .logout-btn, .add-booking-btn, .fleet-action-btn {
+    width: 100% !important;
+    display: block !important;
+    padding: 12px 14px !important;
+    font-size: 15px !important;
+  }
+
+  /* Stack analytics content vertically and reduce paddings */
+  .analytics-section .data-visualization {
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 8px !important;
+  }
+
+  .analytics-section .chart-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Fleet list becomes a single column list for phones */
+  .fleet-list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    overflow: visible !important;
+  }
+
+  /* Slightly smaller avatars and stat values on phones */
+  .patient-avatar { width: 36px !important; height: 36px !important; }
+  .stat-value { font-size: 28px !important; }
+}
+
+/* Small tablets: ensure charts stack and fleet cards wrap */
+@media (max-width: 720px) {
+  .analytics-section .chart-grid { grid-template-columns: 1fr !important; }
+  .fleet-list { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Additional responsive improvements
+   - Make bookings table easier to read on small screens (scrollable + stacked rows)
+   - Improve spacing and touch targets across breakpoints
+ -------------------------------------------------------------------------- */
+
+/* Always allow horizontal scrolling for tables on narrow screens */
+.bookings-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  min-width: 720px; /* give desktop table room, but allow scroll on small devices */
+}
+
+/* Convert table rows into card-like blocks on very small screens for better readability */
+@media (max-width: 540px) {
+  .bookings-table, .bookings-table thead { display: none; }
+
+  .bookings-table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    background: white;
+    border: 1px solid rgba(226,232,240,0.9);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(2,6,23,0.04);
+  }
+
+  .bookings-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border: none;
+    color: #334155;
+    font-size: 14px;
+  }
+
+  /* If the component provides data-label attributes on td, show them as labels */
+  .bookings-table tbody td::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 110px;
+    color: #64748b;
+    font-weight: 600;
+    margin-right: 12px;
+  }
+
+  .bookings-table tbody td:last-child {
+    margin-top: 8px;
+  }
+}
+
+/* Improve spacing and touch targets for primary actions across mobile */
+@media (max-width: 720px) {
+  .export-btn, .logout-btn, .add-booking-btn, .fleet-action-btn {
+    padding: 12px 14px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+  }
+
+  .stat-value { font-size: 30px !important; }
+}
+
+/* Gentle typography scaling for very large screens */
+@media (min-width: 1600px) {
+  .modules-container { max-width: 1600px; }
+  .stat-value { font-size: 42px; }
+  .stat-card { padding: 28px; }
+}
+
+
+

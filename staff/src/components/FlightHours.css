@@ -1,0 +1,222 @@
+.flight-hours-section {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.flight-hours-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.flight-hours-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.refresh-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.refresh-btn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.flight-hours-grid {
+  display: flex;
+  gap: 14px;
+  /* horizontal scrolling for landscape row when cards overflow */
+  overflow-x: auto;
+  padding-bottom: 6px; /* give space for scrollbar */
+}
+
+.flight-hours-card {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 260px; /* fixed card width to form a horizontal row */
+}
+
+.flight-hours-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.aircraft-details h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.model-label {
+  display: block;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.edit-btn, .save-btn, .cancel-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.edit-btn {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.edit-btn:hover {
+  background: #cbd5e1;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.save-btn {
+  background: #0ea5e9;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #0284c7;
+}
+
+.cancel-btn {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+.hours-display {
+  margin: 12px 0 8px 0;
+  text-align: center;
+}
+
+.hours-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #1e293b;
+  transition: border-color 0.2s;
+}
+
+.hours-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+}
+
+.hours-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hours-number {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.hours-label {
+  color: #64748b;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.available {
+  background-color: #22c55e;
+}
+
+.status-dot.in-flight {
+  background-color: #f97316;
+}
+
+.status-dot.maintenance {
+  background-color: #ef4444;
+}
+
+.status-text {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .flight-hours-section {
+    padding: 16px;
+  }
+
+  /* stack cards vertically on small screens */
+  .flight-hours-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hours-number {
+    font-size: 2rem;
+  }
+}

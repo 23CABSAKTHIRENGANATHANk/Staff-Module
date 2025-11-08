@@ -1,0 +1,154 @@
+.air-ambulance-root {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+  background: linear-gradient(180deg, #f0f8ff, #e8f4ff);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.model-view {
+  background: rgba(255,255,255,0.4);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.emergency .model-view {
+  box-shadow: 0 0 0 2px #ff4b4b, 0 0 20px rgba(255,75,75,0.3);
+}
+
+.model-view canvas {
+  cursor: grab;
+  height: 100% !important;
+}
+
+.model-view canvas:active {
+  cursor: grabbing;
+}
+
+.hud-panel {
+  background: rgba(255,255,255,0.4);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.hud-panel.emergency {
+  background: rgba(255,75,75,0.1);
+  box-shadow: 0 0 0 2px #ff4b4b44;
+}
+
+.hud-panel.in_transit {
+  background: rgba(255,180,0,0.1);
+  box-shadow: 0 0 0 2px #ffb40044;
+}
+
+.hud-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-section + .hud-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.hud-row.highlight {
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.emergency .hud-row {
+  background: rgba(255,255,255,0.8);
+}
+
+.hud-label {
+  color: #58677f;
+  font-size: 0.9rem;
+}
+
+.emergency .hud-label {
+  color: #a03030;
+}
+
+.hud-value {
+  font-weight: 500;
+  color: #0b2b4a;
+}
+
+.hud-value.warning {
+  color: #e04b4b;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hud-value.danger {
+  color: #ff0000;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.hud-value.success {
+  color: #4bc97a;
+}
+
+.hud-controls {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-button-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.hud-button {
+  padding: 10px;
+  border: 0;
+  background: #fff;
+  border-radius: 6px;
+  color: #0b2b4a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hud-button:hover {
+  background: #f0f8ff;
+  transform: translateY(-1px);
+}
+
+.hud-button.primary {
+  background: #1e90ff;
+  color: #fff;
+}
+
+.hud-button.primary:hover {
+  background: #0b66c2;
+}

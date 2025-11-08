@@ -1,0 +1,92 @@
+.fleet-status {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.fleet-status h2 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 20px;
+}
+
+.fleet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.aircraft-item {
+  background: white;
+  border-radius: 6px;
+  padding: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #e2e8f0;
+}
+
+.aircraft-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.aircraft-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aircraft-info h4 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+.aircraft-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.model {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-available {
+  background: #e3fcef;
+  color: #0a6245;
+}
+
+.status-in-flight {
+  background: #e3f2fd;
+  color: #0d47a1;
+}
+
+.status-maintenance {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+@media (max-width: 768px) {
+  .fleet-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .aircraft-item {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,8 @@
+.bookings-root{ overflow:auto }
+.bookings-table{ width:100%; border-collapse:collapse }
+.bookings-table thead th{ text-align:left; padding:10px 8px; color:#58677f; font-size:0.85rem }
+.bookings-table tbody td{ padding:12px 8px; border-top:1px solid rgba(20,30,60,0.03) }
+.booking-row{ cursor:pointer }
+.booking-row.critical{ background: linear-gradient(90deg, rgba(224,75,75,0.04), transparent) }
+.booking-expanded td{ background:#f8fafd }
+.no-bookings{ padding:14px; color:#6b7b8f }
